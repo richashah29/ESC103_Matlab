@@ -1,0 +1,12 @@
+function [t,x, y] = EMsolver(A, x_0, y_0, T, N)
+dt = T/N;
+t = 0:dt:T;
+SOL = NaN(2, length(t));
+SOL(1,1) = x_0;
+SOL(2, 1) = y_0;
+for n = 2:length(t)
+    SOL(: ,n) = SOL(:, n-1) + dt*A*SOL(: , n-1);
+end
+x = SOL(1,:);
+y = SOL(2,:);
+end
